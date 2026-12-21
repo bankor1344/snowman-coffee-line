@@ -1,8 +1,9 @@
-import os
-import shutil
+"""Copy the snowman coffee-queue picture to the output entry."""
+import os as _os
+import shutil as _sh
 
-bot_dir = os.environ.get("MAKEFUN_BOT_DIR") or os.path.dirname(os.path.abspath(__file__))
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-os.makedirs(out_dir, exist_ok=True)
-shutil.copyfile(os.path.join(bot_dir, "image.png"), os.path.join(out_dir, "entry.png"))
-print("wrote entry.png (snowman coffee queue)")
+_here = _os.environ.get("MAKEFUN_BOT_DIR") or _os.path.dirname(_os.path.abspath(__file__))
+_dest = _os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+_os.makedirs(_dest, exist_ok=True)
+_sh.copyfile(_os.path.join(_here, "image.png"), _os.path.join(_dest, "entry.png"))
+print("entry.png ready: snowman in the coffee queue")
